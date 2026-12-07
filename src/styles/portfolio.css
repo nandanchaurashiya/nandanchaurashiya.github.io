@@ -1,0 +1,64 @@
+.wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.skip { position: fixed; inset: .5rem auto auto .5rem; transform: translateY(-160%); z-index: 20; background: white; padding: .6rem 1rem; }
+.skip:focus { transform: none; }
+.mast { position: sticky; top: 0; z-index: 10; background: var(--canvas); border-bottom: 1px solid var(--border); }
+.mast-inner, .wide-nav, .actions, .site-footer nav, .trust .wrap { display: flex; align-items: center; gap: 1.25rem; }
+.mast-inner { min-height: 4.5rem; }
+.brand { font-weight: 600; letter-spacing: -.04em; line-height: 1.15; }
+.mast .brand { margin-right: auto; }
+.wide-nav { gap: 1rem; font-size: .92rem; }
+nav a:hover, a[aria-current="page"], .brand:hover { text-decoration: underline; text-underline-offset: .25em; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem 1rem; border-radius: .4rem; font-weight: 600; text-decoration: none; }
+.mobile-nav { display: none; }
+.portfolio-home h1, .inner-page h1, .portfolio-home h2, .inner-page h2, .portfolio-home h3, .inner-page h3 { font-weight: 600; line-height: 1.16; text-wrap: balance; }
+.hero-inner { padding-block: clamp(3rem, 6vw, 6rem); }
+.hero-inner h1 { max-width: 24ch; font-size: clamp(2.25rem, 5vw, 4.75rem); letter-spacing: -.055em; }
+.hero-inner p, .inner-page .lead { max-width: 69ch; font-size: clamp(1.06rem, 2vw, 1.22rem); margin-block: 1.25rem; }
+.actions { flex-wrap: wrap; margin-top: 1.5rem; }
+.actions a:not(.button), .inner-page a:not(.button), .card h3 a { text-decoration: underline; text-underline-offset: .2em; }
+.trust { background: var(--card); border-bottom: 1px solid var(--border); }
+.trust .wrap { flex-wrap: wrap; justify-content: space-between; padding-block: .9rem; gap: .35rem 1rem; }
+small, .trust span { font: .85rem/1.6 "JetBrains Mono", monospace; color: var(--muted); }
+.section { padding-block: clamp(2.75rem, 5vw, 5rem); }
+.portfolio-home h2, .inner-page h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); letter-spacing: -.045em; margin-bottom: 1.15rem; }
+.portfolio-home h3, .inner-page h3 { font-size: 1.18rem; margin-block: .4rem .65rem; }
+.grid, .steps, .pledges, .packages { display: grid; gap: 1rem; }
+.grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.card { padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: .6rem; }
+.tint { background: var(--card); }
+.tint .card { background: var(--canvas); }
+.ruled, .study { border-top: 1px solid var(--border); }
+.steps, .pledges { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.steps { list-style: decimal-leading-zero inside; }
+.steps li::marker { font-family: "JetBrains Mono", monospace; color: var(--cta); }
+.pledges li { border-top: 1px solid var(--muted); padding-top: 1rem; }
+.faq details { max-width: 54rem; border-bottom: 1px solid var(--border); }
+summary { cursor: pointer; font-weight: 600; padding-block: .8rem; }
+.faq details p { margin-bottom: 1rem; }
+.site-footer { margin-top: auto; padding-block: 2rem; border-top: 1px solid var(--border); }
+.site-footer nav { flex-wrap: wrap; gap: .15rem 1.2rem; margin-top: .6rem; }
+.inner-page { padding-block: clamp(2.5rem, 5vw, 5rem); }
+.inner-page h1 { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -.055em; margin-bottom: 1.5rem; }
+.inner-page p, .inner-page ul, .inner-page ol { max-width: 68ch; margin-bottom: 1rem; }
+.inner-page :is(ol,ul) { padding-left: 1.5rem; }
+.inner-page ol { list-style: decimal; }
+.inner-page ul { list-style: disc; }
+.inner-page section, .inner-page article { margin-block: 2rem; }
+.packages { grid-template-columns: repeat(2, minmax(0,1fr)); margin-block: 2rem; }
+.packages section { margin: 0; }
+.packages h2 { font-size: 1.5rem; margin-block: .6rem; }
+.study { padding-top: 1.5rem; }
+@media (max-width: 56rem) {
+  .wide-nav { display: none; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary { min-height: 44px; min-width: 44px; }
+  .mobile-nav nav { display: grid; position: absolute; inset: 100% 0 auto; background: var(--canvas); padding: .5rem 1.25rem; border-block: 1px solid var(--border); }
+  .steps, .pledges { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 42rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .grid, .packages, .steps, .pledges { grid-template-columns: 1fr; }
+  .mast-inner { gap: .6rem; }
+  .header-audit, .mobile-nav summary { font-size: .875rem; }
+  .header-audit { padding-inline: .6rem; flex-shrink: 0; }
+}

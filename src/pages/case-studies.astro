@@ -1,0 +1,9 @@
+---
+import Portfolio from "@/layouts/Portfolio.astro";
+import { studies } from "@/data/portfolio";
+---
+<Portfolio title="Case studies" description="Three reporting questions explored through public datasets and reproducible analysis.">
+  <p class="lead">These public-data study briefs describe the business question, the data, and how to investigate it.</p>
+  {studies.map(s => <section id={s.id} class="study"><small>{s.source} · {s.tools}</small><h2>{s.title}</h2><p>{s.detail}</p></section>)}
+  <a href="/audit" class="button cta">Review a similar reporting problem</a>
+</Portfolio>

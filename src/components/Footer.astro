@@ -1,30 +1,15 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import Socials from "./Socials.astro";
-import { useTranslations } from "@/i18n";
-
-type Props = {
-  noMarginTop?: boolean;
-} & HTMLAttributes<"footer">;
-
-const { noMarginTop = false, class: className, ...attrs } = Astro.props;
-
-const t = useTranslations(Astro.currentLocale);
-const currentYear = new Date().getFullYear();
+import { name, navigation } from "@/data/portfolio";
+import { profiles } from "@/data/profiles";
+const active = profiles.filter(profile => profile.url.trim());
 ---
-
-<footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
-  {...attrs}
->
-  <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
-  >
-    <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t.footer.allRightsReserved}</span>
-    </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/">{name}</a>
+    <nav aria-label="Footer">
+      {navigation.map(([label, href]) => <a href={href}>{label}</a>)}
+      <a href="/audit">Free Mini-Audit</a><a href="/privacy">Privacy</a>
+    </nav>
+    {active.length > 0 && <nav aria-label="Professional profiles">{active.map(profile => <a href={profile.url}>{profile.name}</a>)}</nav>}
   </div>
 </footer>

@@ -1,8 +1,39 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Portfolio from "@/layouts/Portfolio.astro";
+import { faq, services, studies } from "@/data/portfolio";
+const headline = "Turn Messy Spreadsheets Into Automated Dashboards That Protect Your Margins";
+const pains = [
+  ["Still merging CSVs on Friday?", "Every new export means another round of copying, pasting, and checking whether a row went missing."],
+  ["Another #REF! before the meeting?", "A renamed column can break the formula behind a total your team needs today."],
+  ["Which dashboard should leadership trust?", "When finance and sales show different totals, the meeting goes into reconciling numbers instead of deciding what to do."],
+];
+const steps = [
+  ["Share your brief and sample data", "Choose the report that takes the most effort and describe the decision it supports."],
+  ["Review the audit and fixed quote", "For a scoped build, receive a fixed quote within 24 hours of agreeing the brief."],
+  ["Review the build at midpoint", "Check the numbers against a familiar period and try the filters your team needs."],
+  ["Take over the unlocked files", "Follow a recorded walkthrough from the next raw export to the finished report."],
+];
 ---
-<Layout title="Freelance Data Analyst Portfolio">
-  <main id="main-content" tabindex="-1" data-pagefind-body>
-    <h1 class="sr-only">Freelance Data Analyst Portfolio</h1>
-  </main>
-</Layout>
+<Portfolio title={headline} description="Excel reporting automation and Power BI and Tableau dashboards for small businesses, startups, and agencies." schema="Person" home>
+  <section class="hero"><div class="wrap hero-inner">
+    <h1>{headline}</h1>
+    <p>I help small businesses, startups, and agencies across the US, UK, EU, and Australia clean raw data, automate repetitive Excel reporting, and build interactive Power BI and Tableau dashboards. You get 100% unlocked files and clear walkthroughs.</p>
+    <div class="actions"><a href="/audit" class="button cta">Get a Free 15-Min Data Audit</a><a href="/case-studies">Explore case studies →</a></div>
+  </div></section>
+  <div class="trust"><div class="wrap"><span>Excel · Power BI · Tableau · SQL · Python</span><span>100% unlocked files</span><span>Serving US, UK, EU &amp; AU</span></div></div>
+  <section class="wrap section"><h2>Where weekly reporting breaks down</h2>
+    <div class="grid">{pains.map(([title, body]) => <article class="card"><h3>{title}</h3><p>{body}</p></article>)}</div>
+  </section>
+  <section class="tint"><div class="wrap section"><h2>Featured case studies</h2>
+    <div class="grid">{studies.map(s => <article class="card"><small>{s.tools}</small><h3><a href={"/case-studies#" + s.id}>{s.title}</a></h3><p>{s.source}</p></article>)}</div>
+  </div></section>
+  <section class="wrap section"><h2>Services for recurring reporting</h2>
+    <div class="grid">{[services[0], services[1], services[3]].map(s => <article class="card"><small>{s.timing}</small><h3><a href={"/services#" + s.id}>{s.title}</a></h3><p>{s.summary}</p></article>)}</div>
+  </section>
+  <section class="wrap section ruled"><h2>How we work</h2><ol class="steps">{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol></section>
+  <section class="hero"><div class="wrap section"><h2>What you can count on</h2>
+    <ul class="pledges"><li>100% unlocked deliverables</li><li>NDA-ready collaboration</li><li>Plain-English documentation</li><li>Two revision rounds on fixed-scope builds</li></ul>
+  </div></section>
+  <section class="wrap section faq"><h2>Frequently asked questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+  <section class="tint"><div class="wrap section"><h2>Get a free reporting mini-audit</h2><p>Share a sample sheet or bottleneck. Receive a custom five-minute Loom review within 48 hours, with no obligation.</p><div class="actions"><a href="/audit" class="button cta">Free Mini-Audit</a><a href="/contact">Discuss a project →</a></div></div></section>
+</Portfolio>

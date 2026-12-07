@@ -1,0 +1,29 @@
+---
+import Layout from "./Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { name } from "@/data/portfolio";
+import "@/styles/portfolio.css";
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: "Person" | "ProfessionalService";
+  home?: boolean;
+}
+const { title, description, schema, home = false } = Astro.props;
+const url = new URL("/", Astro.site).href;
+const person = { "@type": "Person", "@id": url + "#person", name, url, jobTitle: "Freelance data analyst" };
+const entity = schema === "ProfessionalService"
+  ? { "@type": schema, name: name + " | Reporting Automation", url: new URL("/services", url).href, description, founder: person }
+  : person;
+---
+<Layout title={title + " | " + name} {description}>
+  <Fragment slot="head">{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...entity }).replace(/</g, "\\u003c")} />}</Fragment>
+  <Header />
+  <main id="main-content" tabindex="-1" data-pagefind-body class={home ? "portfolio-home" : "wrap inner-page"}>
+    {!home && <h1>{title}</h1>}
+    <slot />
+  </main>
+  <Footer />
+</Layout>
