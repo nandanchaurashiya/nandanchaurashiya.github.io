@@ -1,6 +1,68 @@
 ---
 import Portfolio from "@/layouts/Portfolio.astro";
+import { integrations, calUrl } from "@/data/integrations";
+const short = calUrl(integrations.calShort);
+const long = calUrl(integrations.calLong);
+const thanks = new URL("/thank-you/", Astro.site).href;
 ---
-<Portfolio title="Contact" description="What to include in a reporting project brief.">
-  <p class="lead">For a project inquiry, start with the decision your team needs to make and the report you use today.</p><h2>What to include in your brief</h2><p>Name the source system, how often the data changes, and the output you want. Mention the deadline, your time zone, and who needs to review the result.</p><p>Keep personal or confidential records out of the brief. Online inquiries and booking are currently unavailable.</p>
+<Portfolio title="Contact" description="Send a reporting project brief or book a short call.">
+  <p class="lead">For a project inquiry, start with the decision your team needs to make and the report you use today.</p>
+
+  {integrations.web3formsKey ? (
+    <form id="contact-form" class="contact-form card" action="https://api.web3forms.com/submit" method="POST" data-umami-event="contact-submit">
+      <input type="hidden" name="access_key" value={integrations.web3formsKey} />
+      <input type="hidden" name="subject" value="New project inquiry from portfolio site" />
+      <input type="hidden" name="from_name" value="Portfolio contact form" />
+      <input type="hidden" name="redirect" value={thanks} />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" type="text" name="name" required autocomplete="name" maxlength="120" />
+      <label for="cf-email">Work email</label>
+      <input id="cf-email" type="email" name="email" required autocomplete="email" maxlength="200" />
+      <label for="cf-message">Project brief</label>
+      <textarea id="cf-message" name="message" required rows="6" maxlength="5000" placeholder="Source system, how often the data changes, the output you want, deadline and time zone."></textarea>
+      <div class="h-captcha" data-captcha="true"></div>
+      <p class="form-note" id="cf-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="button cta">Send brief</button>
+      <p class="form-note">Keep personal or confidential records out of the brief. <a href="/privacy">How this form handles data</a>.</p>
+    </form>
+  ) : <p>Online inquiries are currently unavailable.</p>}
+
+  {(short || long) && (
+    <section>
+      <h2>Prefer a call?</h2>
+      <p>Pick a time that suits your time zone. The booking page opens on Cal.com.</p>
+      <div class="actions">
+        {short && <a class="button cta" href={short} target="_blank" rel="noopener" data-umami-event="book-15">Book a 15-min intro</a>}
+        {long && <a href={long} target="_blank" rel="noopener" data-umami-event="book-30">Book a 30-min scoping call →</a>}
+      </div>
+    </section>
+  )}
+
+  <section><h2>What to include in your brief</h2><p>Name the source system, how often the data changes, and the output you want. Mention the deadline, your time zone, and who needs to review the result.</p></section>
 </Portfolio>
+
+<script>
+  // Load the Web3Forms helper (renders hCaptcha) on each visit to this page,
+  // including client-side navigations.
+  function setupContactForm() {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = "1";
+    document.getElementById("w3f-client")?.remove();
+    const s = document.createElement("script");
+    s.id = "w3f-client";
+    s.src = "https://web3forms.com/client/script.js?t=" + Date.now();
+    s.async = true;
+    document.body.appendChild(s);
+    form.addEventListener("submit", e => {
+      const token = form.querySelector<HTMLTextAreaElement>("textarea[name=h-captcha-response]")?.value;
+      if (!token) {
+        e.preventDefault();
+        const status = document.getElementById("cf-status");
+        if (status) status.textContent = "Please complete the captcha before sending.";
+      }
+    });
+  }
+  document.addEventListener("astro:page-load", setupContactForm);
+</script>

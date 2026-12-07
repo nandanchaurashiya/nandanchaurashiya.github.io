@@ -3,8 +3,13 @@
 // your own tags here: analytics, site verification, extra <meta> or
 // <link>, stylesheets. This file is yours: AstroPaper never changes it
 // after release.
+import { integrations } from "@/data/integrations";
 type Props = {
   title: string;
   description: string;
 };
+const { umamiWebsiteId, umamiSrc } = integrations;
 ---
+{umamiWebsiteId && (
+  <script is:inline defer src={umamiSrc} data-website-id={umamiWebsiteId} data-domains="nandanchaurashiya.github.io" data-do-not-track="true"></script>
+)}

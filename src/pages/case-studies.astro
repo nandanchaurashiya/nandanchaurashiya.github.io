@@ -6,5 +6,5 @@ import { benchmarks } from "@/data/benchmarks";
   <p class="lead">Explore the business question, source data and reproducible analysis behind each public benchmark.</p>
   <div class="packages">{benchmarks.map(s => <section id={s.id} class="card tint"><small>{s.source} · {s.tools}</small>
     <h2><a href={"/case-studies/" + s.slug}>{s.title}</a></h2><p>{s.problem}</p></section>)}</div>
-  <a href="/audit" class="button cta">Review a similar reporting problem</a>
+  <a href="/audit" class="button cta" data-umami-event="cta-audit-case-list">Review a similar reporting problem</a>
 </Portfolio>

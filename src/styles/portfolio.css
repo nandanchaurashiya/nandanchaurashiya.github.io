@@ -62,3 +62,12 @@ summary { cursor: pointer; font-weight: 600; padding-block: .8rem; }
   .header-audit, .mobile-nav summary { font-size: .875rem; }
   .header-audit { padding-inline: .6rem; flex-shrink: 0; }
 }
+.contact-form { display: grid; gap: .45rem; max-width: 40rem; margin-block: 2rem; }
+.contact-form label { font-weight: 600; margin-top: .6rem; }
+.contact-form input, .contact-form textarea { width: 100%; min-height: 44px; padding: .6rem .75rem; border: 1px solid var(--muted); border-radius: .4rem; background: var(--canvas); color: var(--ink); font: inherit; }
+.contact-form button { justify-self: start; margin-top: .6rem; cursor: pointer; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-note { font-size: .92rem; color: var(--muted); }
+.tally-slot { max-width: 48rem; }
+.tally-slot iframe { width: 100%; min-height: 600px; }
+button.button { border: 0; cursor: pointer; }

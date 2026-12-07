@@ -1,6 +1,13 @@
 ---
 import Portfolio from "@/layouts/Portfolio.astro";
+import { integrations, calUrl } from "@/data/integrations";
+const short = calUrl(integrations.calShort);
 ---
 <Portfolio title="Thank you" description="Next steps for your reporting project.">
-  <p>Thank you for your interest in working together. While preparing a project brief, pick one reporting period and a total you trust. That gives us a reference point for checking the finished report.</p><a href="/services">Explore the reporting packages →</a>
+  <p class="lead">Thanks, your message is in. I reply within one business day.</p>
+  <p>While you wait, pick one reporting period and a total you trust. That gives us a reference point for checking the finished report.</p>
+  <div class="actions">
+    {short && <a class="button cta" href={short} target="_blank" rel="noopener" data-umami-event="book-15-thanks">Book a 15-min intro call</a>}
+    <a href="/services">Explore the reporting packages →</a>
+  </div>
 </Portfolio>

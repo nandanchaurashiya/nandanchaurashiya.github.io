@@ -18,7 +18,7 @@ const steps = [
   <section class="hero"><div class="wrap hero-inner">
     <h1>{headline}</h1>
     <p>I help small businesses, startups, and agencies across the US, UK, EU, and Australia clean raw data, automate repetitive Excel reporting, and build interactive Power BI and Tableau dashboards. You get 100% unlocked files and clear walkthroughs.</p>
-    <div class="actions"><a href="/audit" class="button cta">Get a Free 15-Min Data Audit</a><a href="/case-studies">Explore case studies →</a></div>
+    <div class="actions"><a href="/audit" class="button cta" data-umami-event="cta-audit-hero">Get a Free 15-Min Data Audit</a><a href="/case-studies">Explore case studies →</a></div>
   </div></section>
   <div class="trust"><div class="wrap"><span>Excel · Power BI · Tableau · SQL · Python</span><span>100% unlocked files</span><span>Serving US, UK, EU &amp; AU</span></div></div>
   <section class="wrap section"><h2>Where weekly reporting breaks down</h2>
@@ -35,5 +35,5 @@ const steps = [
     <ul class="pledges"><li>100% unlocked deliverables</li><li>NDA-ready collaboration</li><li>Plain-English documentation</li><li>Two revision rounds on fixed-scope builds</li></ul>
   </div></section>
   <section class="wrap section faq"><h2>Frequently asked questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
-  <section class="tint"><div class="wrap section"><h2>Get a free reporting mini-audit</h2><p>Share a sample sheet or bottleneck. Receive a custom five-minute Loom review within 48 hours, with no obligation.</p><div class="actions"><a href="/audit" class="button cta">Free Mini-Audit</a><a href="/contact">Discuss a project →</a></div></div></section>
+  <section class="tint"><div class="wrap section"><h2>Get a free reporting mini-audit</h2><p>Share a sample sheet or bottleneck. Receive a custom five-minute Loom review within 48 hours, with no obligation.</p><div class="actions"><a href="/audit" class="button cta" data-umami-event="cta-audit-home-bottom">Free Mini-Audit</a><a href="/contact" data-umami-event="cta-contact-home">Discuss a project →</a></div></div></section>
 </Portfolio>

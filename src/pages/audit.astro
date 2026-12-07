@@ -1,8 +1,53 @@
 ---
 import Portfolio from "@/layouts/Portfolio.astro";
+import { integrations } from "@/data/integrations";
+const id = integrations.tallyFormId;
+const direct = id ? `https://tally.so/r/${id}` : "";
+const embed = id ? `https://tally.so/embed/${id}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1` : "";
 ---
 <Portfolio title="Free 15-Minute Data & Dashboard Mini-Audit" description="A focused review of one sheet or dashboard, with a five-minute Loom walkthrough.">
   <p class="lead">Send one messy sheet or a screenshot of a slow dashboard. Within 48 hours of receiving the sample, I’ll send a five-minute Loom walkthrough with concrete fixes you can try.</p>
   <section><h2>What I review</h2><ol><li><strong>Formula reliability.</strong> I trace a key total back to its inputs and look for broken references or inconsistent calculations.</li><li><strong>Data-model bottlenecks.</strong> I check where joins, duplicate records, or manual steps could distort the report.</li><li><strong>Refresh opportunities.</strong> I identify a repeatable step you could automate on the next reporting cycle.</li></ol></section>
-  <section><h2>Prepare a private sample</h2><p>Replace customer names and identifiers with invented values. Remove credentials, private links, and sensitive columns. A cropped screenshot or a few representative rows are enough.</p><p>This page does not currently accept submissions or uploads. <a href="/privacy">Read the privacy note</a>.</p></section>
+  <section><h2>Prepare a private sample</h2><p>Replace customer names and identifiers with invented values. Remove credentials, private links, and sensitive columns. A cropped screenshot or a few representative rows are enough.</p></section>
+  <section id="request">
+    <h2>Request your mini-audit</h2>
+    {id ? (
+      <div class="tally-slot" id="tally-slot" data-src={embed}>
+        <p>The request form is hosted by Tally. It loads only when you open it.</p>
+        <div class="actions">
+          <button type="button" class="button cta" id="tally-load" data-umami-event="audit-form-open">Open the request form</button>
+          <a href={direct} data-umami-event="audit-form-direct">Open it on tally.so →</a>
+        </div>
+      </div>
+    ) : <p>The request form is currently unavailable.</p>}
+    <p class="form-note"><a href="/privacy">Read the privacy note</a>.</p>
+  </section>
 </Portfolio>
+
+<script>
+  function setupTally() {
+    const slot = document.getElementById("tally-slot");
+    const btn = document.getElementById("tally-load");
+    if (!slot || !btn || btn.dataset.ready) return;
+    btn.dataset.ready = "1";
+    btn.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.dataset.tallySrc = slot.dataset.src || "";
+      frame.src = slot.dataset.src || "";
+      frame.title = "Mini-audit request form";
+      frame.loading = "lazy";
+      frame.width = "100%";
+      frame.height = "900";
+      frame.style.border = "0";
+      slot.replaceChildren(frame);
+      // Tally's helper resizes the frame and performs the redirect to /thank-you in this window.
+      const s = document.createElement("script");
+      s.src = "https://tally.so/widgets/embed.js";
+      s.async = true;
+      s.onload = () => (window as any).Tally?.loadEmbeds();
+      document.body.appendChild(s);
+      frame.focus();
+    });
+  }
+  document.addEventListener("astro:page-load", setupTally);
+</script>

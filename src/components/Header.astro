@@ -9,7 +9,7 @@ const current = Astro.url.pathname.replace(/\/$/, "");
     <nav aria-label="Main" class="wide-nav">
       {navigation.map(([label, href]) => <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>)}
     </nav>
-    <a class="button cta header-audit" href="/audit">Free Mini-Audit</a>
+    <a class="button cta header-audit" href="/audit" data-umami-event="cta-audit-header">Free Mini-Audit</a>
     <details class="mobile-nav">
       <summary>Menu</summary>
       <nav aria-label="Mobile">{navigation.map(([label, href]) => <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>)}</nav>

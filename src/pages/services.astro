@@ -4,7 +4,7 @@ import { services, faq } from "@/data/portfolio";
 ---
 <Portfolio title="Reporting automation services" description="Fixed-scope Excel, Power BI, Tableau, SQL, and Python packages with editable deliverables and ongoing reporting support." schema="ProfessionalService">
   <p class="lead">Choose the report you need to fix, build, or maintain. Each engagement starts with a sample export and a decision your team needs to make.</p>
-  <div class="packages">{services.map(s => <section class="card" id={s.id}><small>{s.timing}</small><h2>{s.title}</h2><p>{s.summary}</p><ul>{s.deliverables.map(item => <li>{item}</li>)}</ul><a href="/audit">Scope this package with a free mini-audit →</a></section>)}</div>
-  <section><h2>What sets the scope?</h2><p>The quote names the source files, reporting period, metrics, output format, and review dates. The turnaround starts once we agree on those details and the sample is ready.</p><a class="button cta" href="/audit">Get a Free Mini-Audit</a></section>
+  <div class="packages">{services.map(s => <section class="card" id={s.id}><small>{s.timing}</small><h2>{s.title}</h2><p>{s.summary}</p><ul>{s.deliverables.map(item => <li>{item}</li>)}</ul><a href="/audit" data-umami-event="cta-audit-package">Scope this package with a free mini-audit →</a></section>)}</div>
+  <section><h2>What sets the scope?</h2><p>The quote names the source files, reporting period, metrics, output format, and review dates. The turnaround starts once we agree on those details and the sample is ready.</p><a class="button cta" href="/audit" data-umami-event="cta-audit-services">Get a Free Mini-Audit</a></section>
   <section class="faq"><h2>Package questions</h2>{faq.slice(3).map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
 </Portfolio>

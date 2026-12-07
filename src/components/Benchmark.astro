@@ -35,7 +35,7 @@ const article = { "@context":"https://schema.org", "@type":"Article", headline:s
     <a download href={result.assets.model}>Download the Excel reconciliation summary</a></section>}
   {live && <section><h2>Recommendations</h2><ul>{result.recommendations.map(r=><li>{r}</li>)}</ul></section>}
   <div class="actions"><a href={`https://github.com/nandanchaurashiya/${study.slug}`}>View analysis on GitHub</a>
-  <a class="button cta" href="/audit">Request a Free Mini-Audit</a></div>
+  <a class="button cta" href="/audit" data-umami-event="cta-audit-case-study">Request a Free Mini-Audit</a></div>
 </Portfolio>
 <script>
   if (!customElements.get("benchmark-chart")) customElements.define("benchmark-chart",class extends HTMLElement {
