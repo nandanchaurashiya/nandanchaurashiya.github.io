@@ -4,5 +4,6 @@ dist/
 .astro/
 *.csv
 *.xlsx
+!public/case-studies/excel-sales-rescue/summary-*.xlsx
 
 /public/pagefind/

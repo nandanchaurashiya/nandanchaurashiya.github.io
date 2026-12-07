@@ -1,0 +1,50 @@
+{
+  "sample": false,
+  "kpis": [
+    {
+      "label": "Source rows",
+      "value": "541,909"
+    },
+    {
+      "label": "Exact repeats isolated",
+      "value": "5,268"
+    },
+    {
+      "label": "Reconciliation difference",
+      "value": "0 cents"
+    }
+  ],
+  "chart": {
+    "kind": "bar",
+    "labels": [
+      "Cancellation",
+      "Exact repeat",
+      "Negative quantity",
+      "Negative value",
+      "Sale or zero value"
+    ],
+    "unit": " GBP",
+    "series": [
+      {
+        "name": "Signed line value",
+        "values": [
+          -893979.73,
+          21740.98,
+          0.0,
+          -22124.12,
+          10642110.8
+        ]
+      }
+    ]
+  },
+  "recommendations": [
+    "Review the 5,268 exact repeats before deciding whether they are legitimate purchases.",
+    "Keep the 135,080 source lines without a customer ID in financial reconciliation.",
+    "Use the signed source total of GBP 9,747,747.93 to check future transformations."
+  ],
+  "assets": {
+    "model": "/case-studies/excel-sales-rescue/summary-1d3de3885324.xlsx",
+    "before": "/case-studies/excel-sales-rescue/before-ffac372da4f0.webp",
+    "after": "/case-studies/excel-sales-rescue/after-56a706626c43.webp"
+  }
+}

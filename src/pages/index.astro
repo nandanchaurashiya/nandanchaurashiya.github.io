@@ -25,7 +25,7 @@ const steps = [
     <div class="grid">{pains.map(([title, body]) => <article class="card"><h3>{title}</h3><p>{body}</p></article>)}</div>
   </section>
   <section class="tint"><div class="wrap section"><h2>Featured case studies</h2>
-    <div class="grid">{studies.map(s => <article class="card"><small>{s.tools}</small><h3><a href={"/case-studies#" + s.id}>{s.title}</a></h3><p>{s.source}</p></article>)}</div>
+    <div class="grid">{studies.slice(0, 3).map(s => <article class="card"><small>{s.tools}</small><h3><a href={"/case-studies/" + s.slug}>{s.title}</a></h3><p>{s.source}</p></article>)}</div>
   </div></section>
   <section class="wrap section"><h2>Services for recurring reporting</h2>
     <div class="grid">{[services[0], services[1], services[3]].map(s => <article class="card"><small>{s.timing}</small><h3><a href={"/services#" + s.id}>{s.title}</a></h3><p>{s.summary}</p></article>)}</div>

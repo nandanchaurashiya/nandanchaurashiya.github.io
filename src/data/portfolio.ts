@@ -27,11 +27,7 @@ export const services = [
   },
 ];
 
-export const studies = [
-  { id: "freight", title: "Where is freight eating into sales?", tools: "SQL · Power BI", source: "Olist Brazilian E-Commerce", detail: "Compare freight with product revenue by category and region. Keep order items and payments at their original grain so split payments cannot inflate sales totals. A high freight share flags orders for a closer cost review." },
-  { id: "profit", title: "Which products sell well but lose money?", tools: "Excel · Power Query · Python", source: "Superstore Sales", detail: "Standardize regional sales exports and reconcile the combined total. Compare sales and profit by subcategory, then inspect discount levels on loss-making lines before changing a promotion." },
-  { id: "campaigns", title: "Which campaigns deserve the next spend?", tools: "Tableau · SQL", source: "Multi-channel marketing", detail: "Compare spend, attributed revenue, and acquisitions over the same reporting window. Check attribution rules before comparing channels, then isolate campaigns worth testing with a different budget." },
-];
+export { benchmarks as studies } from "./benchmarks";
 
 export const faq = [
   ["Can we work across time zones?", "I work from India on IST. We can arrange overlap with UK and EU mornings, US Eastern mornings, or Australian afternoons. Recorded walkthroughs keep reviews moving between calls."],

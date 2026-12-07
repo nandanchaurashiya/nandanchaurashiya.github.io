@@ -1,0 +1,65 @@
+---
+import Portfolio from "@/layouts/Portfolio.astro";
+import { name } from "@/data/portfolio";
+import type { benchmarks } from "@/data/benchmarks";
+import type { ChartData } from "./benchmark-chart";
+interface Props {
+  study: typeof benchmarks[number];
+  result: { sample: boolean; kpis: {label:string; value:string|number}[]; recommendations:string[];
+    chart: unknown; assets?: {model:string; before:string; after:string} };
+}
+const { study, result } = Astro.props;
+const live = result.sample === false;
+const chart = live && (result.chart as ChartData | null);
+const article = { "@context":"https://schema.org", "@type":"Article", headline:study.title,
+  description:study.problem, author:{"@type":"Person",name}, url:Astro.url.href, citation:study.url };
+---
+<Portfolio title={study.title} description={study.problem}>
+  <small slot="eyebrow">Public Benchmark Case Study</small>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(article).replace(/</g,"\\u003c")} />
+  <p><a href={study.url}>{study.source}</a> · {study.tools}</p>
+  {live ? <dl class="kpis">{result.kpis.map(k => <div><dt>{k.label}</dt><dd>{k.value}</dd></div>)}</dl> :
+    <p class="notice">Analysis pending. Figures, charts and recommendations will appear after the public data has been processed.</p>}
+  <section><h2>Problem</h2><p>{study.problem}</p></section>
+  <section><h2>Process</h2><p>{study.process}</p><pre><code>{study.excerpt}</code></pre><p>{study.note}</p></section>
+  {chart && <section><h2>{study.chartTitle}</h2>
+    <benchmark-chart data-chart={JSON.stringify(chart)} aria-hidden="true"></benchmark-chart>
+    <details><summary>View chart values</summary><div class="values"><table>
+      <thead><tr>{(chart.kind === "bar" ? ["Group",...chart.series.map(s=>s.name)] : ["Start month","Months since start","Customers buying (%)"]).map(h=><th scope="col">{h}</th>)}</tr></thead>
+      <tbody>{chart.kind === "bar" ? chart.labels.map((label,i)=><tr><th scope="row">{label}</th>{chart.series.map(s=><td>{s.values[i]}{chart.unit}</td>)}</tr>) :
+        chart.points.map(([x,y,v])=><tr><th scope="row">{chart.labels[y]}</th><td>{chart.ages[x]}</td><td>{v}%</td></tr>)}</tbody>
+    </table></div></details></section>}
+  {live && result.assets && <section><h2>Inside the workbook</h2>
+    <figure><img src={result.assets.before} width="1120" height="420" loading="lazy" alt="Original invoice lines with source row numbers, descriptions, quantities and customer IDs" /><figcaption>Original workbook rows</figcaption></figure>
+    <figure><img src={result.assets.after} width="1120" height="420" loading="lazy" alt="The same invoice lines with cleaned descriptions, treatment and signed line value in cents" /><figcaption>Matched rows after cleaning</figcaption></figure>
+    <a download href={result.assets.model}>Download the Excel reconciliation summary</a></section>}
+  {live && <section><h2>Recommendations</h2><ul>{result.recommendations.map(r=><li>{r}</li>)}</ul></section>}
+  <div class="actions"><a href={`https://github.com/nandanchaurashiya/${study.slug}`}>View analysis on GitHub</a>
+  <a class="button cta" href="/audit">Request a Free Mini-Audit</a></div>
+</Portfolio>
+<script>
+  if (!customElements.get("benchmark-chart")) customElements.define("benchmark-chart",class extends HTMLElement {
+    observer?: IntersectionObserver;
+    cleanup?: () => void;
+    connectedCallback() {
+      this.observer = new IntersectionObserver(async entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        this.observer?.disconnect();
+        const { draw } = await import("./benchmark-chart");
+        if (this.isConnected && !this.cleanup) this.cleanup = draw(this, JSON.parse(this.dataset.chart!));
+      });
+      this.observer.observe(this);
+    }
+    disconnectedCallback() { this.observer?.disconnect(); this.cleanup?.(); this.cleanup = undefined; }
+  });
+</script>
+<style>
+  pre,.values { max-width:100%; overflow:auto; }
+  pre,.notice,.kpis {padding:1rem;background:var(--card);border-radius:.5rem;}
+  pre {white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:1rem;}
+  .kpis {display:flex;flex-wrap:wrap;gap:1rem 3rem;}
+  dd {font-size:1.5rem;font-weight:600;}
+  benchmark-chart { display:block; width:100%; min-width:0; min-height:20rem; }
+  th,td {text-align:left;padding:.4rem;border-bottom:1px solid var(--border);}
+  img {display:block;width:100%;height:auto;} figure {margin-block:1rem;}
+</style>

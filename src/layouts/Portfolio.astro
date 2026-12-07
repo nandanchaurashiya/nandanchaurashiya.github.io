@@ -19,9 +19,10 @@ const entity = schema === "ProfessionalService"
   : person;
 ---
 <Layout title={title + " | " + name} {description}>
-  <Fragment slot="head">{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...entity }).replace(/</g, "\\u003c")} />}</Fragment>
+  <Fragment slot="head"><slot name="head" />{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...entity }).replace(/</g, "\\u003c")} />}</Fragment>
   <Header />
   <main id="main-content" tabindex="-1" data-pagefind-body class={home ? "portfolio-home" : "wrap inner-page"}>
+    <slot name="eyebrow" />
     {!home && <h1>{title}</h1>}
     <slot />
   </main>

@@ -1,0 +1,63 @@
+{
+  "sample": false,
+  "kpis": [
+    {
+      "label": "Cost coverage",
+      "value": "51.28%"
+    },
+    {
+      "label": "Covered date range",
+      "value": "2025-07-01 to 2025-12-31"
+    },
+    {
+      "label": "Rows with both bottle values",
+      "value": "1,277,091 of 2,490,620"
+    },
+    {
+      "label": "Verified overlapping rows excluded",
+      "value": "554,069"
+    },
+    {
+      "label": "Lowest gross margin",
+      "value": "30.49%"
+    }
+  ],
+  "chart": {
+    "kind": "bar",
+    "labels": [
+      "AMERICAN VODKAS / FIFTH GENERATION DISTILLED SPIRITS, INC.",
+      "WHISKEY LIQUEUR / SAZERAC COMPANY  INC",
+      "CANADIAN WHISKIES / DIAGEO AMERICAS",
+      "SPICED RUM / DIAGEO AMERICAS",
+      "STRAIGHT BOURBON WHISKIES / JIM BEAM BRANDS",
+      "CANADIAN WHISKIES / HEAVEN HILL BRANDS",
+      "TENNESSEE WHISKIES / BROWN FORMAN CORP.",
+      "AMERICAN VODKAS / SAZERAC COMPANY  INC",
+      "100% AGAVE TEQUILA / DIAGEO AMERICAS",
+      "TEMPORARY & SPECIALTY PACKAGES / DIAGEO AMERICAS"
+    ],
+    "unit": "%",
+    "series": [
+      {
+        "name": "Gross margin",
+        "values": [
+          33.24,
+          32.43,
+          33.57,
+          33.72,
+          33.49,
+          33.59,
+          33.51,
+          33.95,
+          33.64,
+          33.67
+        ]
+      }
+    ]
+  },
+  "recommendations": [
+    "Review AMERICAN DISTILLED SPIRIT SPECIALTY / E & J GALLO WINERY, the lowest-margin group among covered sales (30.49%).",
+    "Among the ten largest groups by covered sales, inspect WHISKEY LIQUEUR / SAZERAC COMPANY  INC (32.43%).",
+    "Obtain the missing bottle values for 1,213,529 rows before estimating a full-year margin."
+  ]
+}

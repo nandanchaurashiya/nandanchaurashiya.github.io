@@ -1,9 +1,10 @@
 ---
 import Portfolio from "@/layouts/Portfolio.astro";
-import { studies } from "@/data/portfolio";
+import { benchmarks } from "@/data/benchmarks";
 ---
-<Portfolio title="Case studies" description="Three reporting questions explored through public datasets and reproducible analysis.">
-  <p class="lead">These public-data study briefs describe the business question, the data, and how to investigate it.</p>
-  {studies.map(s => <section id={s.id} class="study"><small>{s.source} · {s.tools}</small><h2>{s.title}</h2><p>{s.detail}</p></section>)}
+<Portfolio title="Case studies" description="Explore reproducible public-data analyses of bottle margins, spreadsheet cleanup, campaign conversion and repeat purchasing.">
+  <p class="lead">Explore the business question, source data and reproducible analysis behind each public benchmark.</p>
+  <div class="packages">{benchmarks.map(s => <section id={s.id} class="card tint"><small>{s.source} · {s.tools}</small>
+    <h2><a href={"/case-studies/" + s.slug}>{s.title}</a></h2><p>{s.problem}</p></section>)}</div>
   <a href="/audit" class="button cta">Review a similar reporting problem</a>
 </Portfolio>

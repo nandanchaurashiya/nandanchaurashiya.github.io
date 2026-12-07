@@ -1,0 +1,41 @@
+{
+  "sample": false,
+  "kpis": [
+    {
+      "label": "Campaign records",
+      "value": "45,211"
+    },
+    {
+      "label": "Subscriptions",
+      "value": "5,289"
+    },
+    {
+      "label": "Conversion rate",
+      "value": "11.70%"
+    }
+  ],
+  "chart": {
+    "kind": "bar",
+    "labels": [
+      "cellular",
+      "telephone",
+      "unknown"
+    ],
+    "unit": "%",
+    "series": [
+      {
+        "name": "Subscription rate",
+        "values": [
+          14.92,
+          13.42,
+          4.07
+        ]
+      }
+    ]
+  },
+  "recommendations": [
+    "Check the denominator behind the highest observed rate in cellular (4,369 of 29,285).",
+    "Start volume checks with cellular, which contains 29,285 campaign records.",
+    "Compare each group with the pooled subscription rate of 11.70% and consider differences in targeting."
+  ]
+}

@@ -17,6 +17,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.5",
     "dayjs": "^1.11.23",
+    "echarts": "^6.0.0",
     "lodash.kebabcase": "^4.1.1",
     "rehype-callouts": "^2.2.0",
     "slugify": "^1.6.9"
