@@ -1,10 +1,27 @@
 ---
+import { getCollection } from "astro:content";
 import Portfolio from "@/layouts/Portfolio.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+
+const posts = getSortedPosts(await getCollection("posts"));
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
-<Portfolio title="Reporting notebook" description="Practical notes on maintaining reliable Excel and dashboard reports.">
-  <article><h2>Before you automate a weekly CSV report</h2>
-  <p>Take two consecutive exports and write down what one row represents. An order can appear on several lines if it contains several products. Removing duplicates by order ID alone would erase real sales.</p>
-  <h3>Give the refresh a control total</h3><p>Pick a closed week. Save the row count and sales total from the source, then compare both with the refreshed workbook for the same dates. Check returns, currency, and tax treatment before changing a formula.</p>
-  <h3>Test the next file</h3><p>Refresh with the second export. Check that new products appear, dates still sort correctly, and the previous week is counted only once. Document the steps someone else needs to repeat next Friday.</p>
-  </article>
+<Portfolio title="Reporting notebook" description="Practical guides to Excel Power Query, Power BI speed and sharing, and SQL cohort analysis for small business reports.">
+  <p>Practical notes from fixing recurring reports: what to check, which steps to repeat and where the usual traps are.</p>
+  <ul class="post-list">
+    {posts.map(post => (
+      <li>
+        <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
+        <p><time datetime={post.data.pubDatetime.toISOString()}>{fmt(post.data.pubDatetime)}</time></p>
+        <p>{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="actions"><a class="button cta" href="/audit" data-umami-event="cta-audit-blog-index">Request a Free Mini-Audit</a></div>
 </Portfolio>
+<style>
+  .post-list { list-style: none; padding: 0; }
+  .post-list li { padding-block: 1rem; border-bottom: 1px solid var(--border); }
+  .post-list h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+  .post-list p { margin: .25rem 0; }
+</style>
